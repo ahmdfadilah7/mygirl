@@ -1,0 +1,23 @@
+{
+  "name": "mygirl",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:hostinger": "vite build",
+    "pack:hostinger": "npm run build:hostinger && powershell -NoProfile -Command \"if (Test-Path hostinger-upload.zip) { Remove-Item hostinger-upload.zip -Force }; Compress-Archive -Path 'dist\\*' -DestinationPath 'hostinger-upload.zip' -Force\"",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "vue": "^3.5.39"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.2",
+    "@vitejs/plugin-vue": "^6.0.7",
+    "tailwindcss": "^4.3.2",
+    "vite": "^8.1.1"
+  }
+}
